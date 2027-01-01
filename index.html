@@ -1,1 +1,80 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MZH — Alış-veriş və Xidmətlər</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:white;font-family:Arial,sans-serif}
+header{padding:22px 15px;text-align:center;background:#111018;border-bottom:1px solid #842cff}
+.logo{font-size:42px;font-weight:900;color:#b45cff;letter-spacing:7px}
+header p{color:#bbb;margin:5px}
+main{max-width:850px;margin:25px auto;padding:15px}
+h1{font-size:27px}
+.search,input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:9px;border:1px solid #7330a8;background:#17141e;color:white;font-size:16px}
+button{background:#8b2be2;border:0;font-weight:bold;cursor:pointer}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.category{background:#17141e;padding:17px;text-align:center;border:1px solid #39234c;border-radius:10px}
+.card{background:#17141e;padding:15px;margin:12px 0;border-radius:10px;border:1px solid #39234c}
+.card h3{color:#c58aff}
+small{color:#aaa}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MZH</div>
+<p>Alış-veriş və xidmətlər üçün qlobal platforma</p>
+</header>
+<main>
+<h1>Hər şey bir platformada</h1>
+<input id="search" class="search" placeholder="Nə axtarırsan?" oninput="showListings()">
+<div class="categories">
+<div class="category">🛒 Məhsullar</div>
+<div class="category">🔧 Xidmətlər</div>
+<div class="category">🏪 Mağazalar</div>
+<div class="category">💼 İş elanları</div>
+</div>
+<h2>Elanlar</h2>
+<div id="listings">
+<div class="card"><h3>Telefon</h3><p>Satış elanı nümunəsi</p><small>Demo elan</small></div>
+<div class="card"><h3>Təmir xidməti</h3><p>Usta xidməti nümunəsi</p><small>Demo elan</small></div>
+</div>
+<h2>Yeni elan əlavə et</h2>
+<input id="name" placeholder="Elanın adı">
+<input id="price" placeholder="Qiymət">
+<select id="type">
+<option>Məhsul</option>
+<option>Xidmət</option>
+<option>İş elanı</option>
+</select>
+<button onclick="addListing()">Elanı əlavə et</button>
+</main>
+<footer>© 2027 MZH</footer>
+<script>
+function addListing(){
+let name=document.getElementById('name').value.trim();
+let price=document.getElementById('price').value.trim();
+let type=document.getElementById('type').value;
+if(!name){alert('Elanın adını yaz');return;}
+let card=document.createElement('div');
+card.className='card';
+card.innerHTML='<h3></h3><p></p><small></small>';
+card.querySelector('h3').textContent=name;
+card.querySelector('p').textContent=price ? price+' AZN' : 'Qiymət razılaşma yolu ilə';
+card.querySelector('small').textContent=type;
+document.getElementById('listings').prepend(card);
+document.getElementById('name').value='';
+document.getElementById('price').value='';
+}
+function showListings(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#listings .card').forEach(card=>{
+card.style.display=card.textContent.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
